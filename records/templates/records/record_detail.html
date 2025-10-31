@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ record.title }} - Recordación{% endblock %}
+
+{% block content %}
+<div class="record-detail">
+    <div class="card">
+        <div class="card-body">
+            <h1 class="card-title">{{ record.title }}</h1>
+            <p class="card-text"><strong>Дата создания:</strong> {{ record.created_at|date:"d.m.Y H:i" }}</p>
+            
+            {% if record.preview_image %}
+                <div style="margin: 2rem 0;">
+                    <img src="{{ record.preview_image.url }}" alt="{{ record.title }}" style="max-width: 100%; border-radius: 8px; box-shadow: 0 2px 10px rgba(75, 63, 114, 0.1);">
+                </div>
+            {% endif %}
+            
+            <div class="card-text" style="margin-top: 2rem;">
+                <h3>Описание</h3>
+                <p>{{ record.description|linebreaks }}</p>
+            </div>
+        </div>
+    </div>
+    
+    {% if images %}
+        <div class="card">
+            <div class="card-body">
+                <h3>Изображения</h3>
+                <div class="record-images">
+                    {% for image in images %}
+                        <img src="{{ image.image.url }}" alt="Изображение для {{ record.title }}">
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+    
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="{% url 'records:home' %}" class="btn btn-secondary">Вернуться к списку</a>
+    </div>
+</div>
+{% endblock %}

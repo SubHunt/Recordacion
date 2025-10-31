@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  recordacion:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./db:/app/db
+      - ./media:/app/media
+    environment:
+      - CONTAINER_NAME=recordacion
+      - DEBUG=True
+      - SECRET_KEY=django-insecure-2fed15r2!++gavm$b5f_l#o4z%2(^#smonv@h*y+h99d=wr@((
+    restart: unless-stopped

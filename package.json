@@ -1,0 +1,23 @@
+{
+  "name": "cloudru-containerapps-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Cloud.ru Container Apps management",
+  "main": "cloudru-containerapps-mcp.js",
+  "bin": {
+    "cloudru-containerapps-mcp": "./cloudru-containerapps-mcp.js"
+  },
+  "scripts": {
+    "start": "node cloudru-containerapps-mcp.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.2"
+  },
+  "keywords": [
+    "mcp",
+    "cloudru",
+    "containerapps",
+    "docker"
+  ],
+  "author": "",
+  "license": "MIT"
+}

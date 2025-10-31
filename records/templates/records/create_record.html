@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Добавить рекорд - Recordación{% endblock %}
+
+{% block content %}
+<h1>Добавить новый рекорд</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.title.id_for_label }}">Название</label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <div class="alert alert-danger">
+                        {{ form.title.errors }}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.description.id_for_label }}">Описание</label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <div class="alert alert-danger">
+                        {{ form.description.errors }}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.preview_image.id_for_label }}">Картинка для preview</label>
+                {{ form.preview_image }}
+                {% if form.preview_image.errors %}
+                    <div class="alert alert-danger">
+                        {{ form.preview_image.errors }}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="form-group">
+                <label for="images">Дополнительные изображения для поста</label>
+                <input type="file" id="images" name="images" class="form-control" multiple>
+                <small style="color: #666;">Можно выбрать несколько файлов</small>
+            </div>
+            
+            <button type="submit" class="btn">Добавить рекорд</button>
+        </form>
+    </div>
+</div>
+
+<div style="margin-top: 2rem;">
+    <p>После добавления ваш рекорд будет рассмотрен администратором и опубликован на сайте.</p>
+</div>
+{% endblock %}
